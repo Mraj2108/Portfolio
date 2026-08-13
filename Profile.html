@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mritunjay Raj — Software Developer</title>
+  <style>
+    :root {
+      --bg: #0c1420;
+      --bg-panel: #101b2c;
+      --grid-line: rgba(140, 190, 220, 0.08);
+      --ink: #e7edf3;
+      --ink-dim: #92a3b8;
+      --ink-faint: #57687d;
+      --accent: #55d6c0;
+      --accent-dim: rgba(85, 214, 192, 0.14);
+      --flag: #e2984a;
+      --border: rgba(140, 190, 220, 0.16);
+      --mono: 'JetBrains Mono', 'IBM Plex Mono', Consolas, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Fraunces', Georgia, serif;
+    }
+
+    @font-face {
+      font-family: 'Fraunces';
+      src: local('Georgia');
+      font-weight: 400 900;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-attachment: fixed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(12, 20, 32, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-dim);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    /* ---------- HERO ---------- */
+    header.hero {
+      padding: 96px 0 72px;
+      position: relative;
+    }
+
+    .boot-line {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .35;
+      }
+    }
+
+    h1.name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      max-width: 850px;
+    }
+
+    h1.name .accent-word {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .role-line {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--accent);
+      margin-top: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-summary {
+      margin-top: 26px;
+      max-width: 620px;
+      color: var(--ink-dim);
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 36px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-faint);
+    }
+
+    .hero-meta a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--ink-dim);
+      transition: all .2s ease;
+    }
+
+    .hero-meta a:hover,
+    .hero-meta a:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    /* ---------- SECTION FRAME ---------- */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .sec-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--flag);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      border: 1px solid rgba(226, 152, 74, 0.35);
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: rgba(226, 152, 74, 0.06);
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.4vw, 34px);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sec-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ---------- EXPERIENCE (client work) ---------- */
+    .exp-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 26px 26px;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent);
+      transition: border-color .2s ease, transform .2s ease;
+      position: relative;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(85, 214, 192, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exp-client {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .exp-period {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .exp-desc {
+      color: var(--ink-dim);
+      font-size: 14.5px;
+      margin: 12px 0 14px;
+      max-width: 680px;
+    }
+
+    .exp-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+
+    .placeholder-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--flag);
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .proj-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      background: var(--bg-panel);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(85, 214, 192, 0.35);
+    }
+
+    .proj-index {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .proj-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      margin: 10px 0 8px;
+      color: var(--ink);
+    }
+
+    .proj-desc {
+      font-size: 13.8px;
+      color: var(--ink-dim);
+      margin-bottom: 14px;
+    }
+
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* ---------- SKILLS ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-cat-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--flag);
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .skill-items {
+      color: var(--ink-dim);
+      font-size: 14.5px;
+      line-height: 1.9;
+    }
+
+    /* ---------- EDUCATION ---------- */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .edu-row:last-child {
+      border-bottom: none;
+    }
+
+    .edu-degree {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 13.5px;
+      color: var(--ink-dim);
+      margin-top: 3px;
+    }
+
+    .edu-meta {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    .edu-meta span {
+      display: block;
+    }
+
+    .edu-meta .grade {
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* ---------- CERTS ---------- */
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--ink-dim);
+    }
+
+    .cert-item::before {
+      content: '›';
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 15px;
+    }
+
+    /* ---------- CONTACT / FOOTER ---------- */
+    footer {
+      padding: 72px 0 56px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 5vw, 46px);
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .footer-sub {
+      color: var(--ink-dim);
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 3px;
+      transition: all .2s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      background: var(--accent);
+      color: #0c1420;
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .footer-tag {
+      margin-top: 48px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 16px;
+        font-size: 11px;
+      }
+
+      header.hero {
+        padding: 72px 0 48px;
+      }
+
+      .edu-meta {
+        text-align: left;
+      }
+
+      .edu-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">🤖</div>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div class="boot-line"><span class="dot"></span> status: open to remote roles / freelance</div>
+      <h1 class="name">Mritunjay Raj<br><span class="accent-word">Builds &amp; Secures</span> Software.</h1>
+      <div class="role-line">SOFTWARE DEVELOPER · WEB DEV · APP DEV · CYBERSECURITY &amp; DIGITAL FORENSICS</div>
+      <p class="hero-summary">
+        MCA graduate with a foundation in software development, web technologies, and system security.
+        I work across Python, JavaScript, ReactJS, and Django — building real-time applications, and
+        client projects with a security-conscious approach, from architecture to deployment.
+      </p>
+      <div class="hero-meta">
+        <a href="mailto:mritunjayrajsahani@gmail.com">✉️ mritunjayrajsahani@gmail.com</a>
+        <a href="tel:+918674819520">📞 +91 8674819520</a>
+        <a href="#">📍 Bangalore</a>
+      </div>
+    </header>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <div class="sec-head">
+        <span class="sec-tag">01 · LOG</span>
+        <h2 class="sec-title">Experience</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-client">CLIENT 1 · [Akashya / EZBengaluru]</div>
+            <div class="exp-role">Freelance WordPress Developer</div>
+          </div>
+          <div class="exp-period">[October 2022] — [February 2023]</div>
+        </div>
+        <p class="exp-desc">
+          Built and deployed a fully functional e-commerce website in WordPress, handling product catalog setup,
+          shopping cart and checkout flow, and a responsive storefront design — giving the client an online store to
+          sell and manage products directly.
+        </p>
+        <div class="exp-stack">
+          <span class="chip">WordPress</span>
+          <span class="chip">WooCommerce</span>
+          <span class="chip">Elementor</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+        </div>
+        <div class="placeholder-note"><a href="https://ezbengaluru.in/" target="_blank" rel="noopener noreferrer">LINK :
+            EZBengaluru</a></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-client">CLIENT 2 · [Dhananjay Raj / RFDS]</div>
+            <div class="exp-role">Freelance Web Developer</div>
+          </div>
+          <div class="exp-period">[March 2025] — [August 2025]</div>
+        </div>
+        <p class="exp-desc">
+          Built a WiFi captive portal system that captures customer leads before granting internet access. Customers
+          connecting to the network are redirected to a signup page to enter details like name, phone number, and email,
+          which are stored for the client's marketing database. Also handled router/hotspot configuration to route
+          traffic through the portal and manage session timeouts.
+        </p>
+        <div class="exp-stack">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+        </div>
+        <div class="placeholder-note"><a href="https://bestwifi.in/" target="_blank" rel="noopener noreferrer">LINK :
+            Best Wifi</a></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-client">CLIENT 3 · [Hora Bagbi / AMD]</div>
+            <div class="exp-role">Freelance Web Developer</div>
+          </div>
+          <div class="exp-period">[August 2025] — [November 2025]</div>
+        </div>
+        <p class="exp-desc">
+          Developed a lottery ticket selling platform where users could browse available draws, purchase tickets online,
+          and track results. Handled user registration and secure payment integration, ticket number generation and
+          validation, and an admin panel for managing draws and monitoring sales.
+        </p>
+        <div class="exp-stack">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">Vibe Coding</span>
+        </div>
+        <div class="placeholder-note"><a href="https://arunachalmegadraw.in/" target="_blank"
+            rel="noopener noreferrer">LINK : Arunachal Mega Draw</a></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-client">CLIENT 4 · [Hora Bagbi / Lucky 9]</div>
+            <div class="exp-role">Freelance Web Developer</div>
+          </div>
+          <div class="exp-period">[December 2025] — [March 2026]</div>
+        </div>
+        <p class="exp-desc">
+          Built Lucky 9, an online lottery/lucky-draw platform where users register, purchase tickets for scheduled
+          draws (daily, weekday, and weekend specials), and view results and winners. Implemented draw scheduling,
+          ticket purchase and cart flow, a results and winners page, and a login system for users to track their
+          entries.
+        </p>
+        <div class="exp-stack">
+          <span class="chip">Vibe Coding</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+        </div>
+        <div class="placeholder-note"><a href="https://lucky9charity.org/" target="_blank"
+            rel="noopener noreferrer">LINK :
+            Lucky 9</a></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-client">CLIENT 5 · [Mritunjay Raj / RFDS]</div>
+            <div class="exp-role">Freelance Web Developer</div>
+          </div>
+          <div class="exp-period">[April 2026] — [July 2026]</div>
+        </div>
+        <p class="exp-desc">
+          Founded RFDS, a digital services agency delivering websites, mobile apps, custom software, AI integrations,
+          and network/security solutions (CCTV, WiFi setup, smart home automation) for clients across India.
+        </p>
+        <div class="exp-stack">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Vibe Coding</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+        </div>
+        <div class="placeholder-note"><a href="https://rfds.in/" target="_blank" rel="noopener noreferrer">LINK :
+            RFDS</a></div>
+      </div>
+
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="sec-head">
+        <span class="sec-tag">02 · BUILD</span>
+        <h2 class="sec-title">Projects</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-index">// 01 — TEAM PROJECT</div>
+          <div class="proj-name">Real-Time Chat App</div>
+          <p class="proj-desc">Web-based chat application with a Firestore backend for real-time message sync across
+            users.</p>
+          <div class="proj-stack">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="placeholder-note"><a href="" target="_blank" rel="noopener noreferrer">LINK :
+              Real-Time Chat App</a></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-index">// 02 — SOLO PROJECT</div>
+          <div class="proj-name">Boat Reservation System</div>
+          <p class="proj-desc">Booking platform with user authentication and live boat-availability tracking, built on
+            WordPress and PHP.</p>
+          <div class="proj-stack">
+            <span class="chip">WordPress</span><span class="chip">PHP</span><span class="chip">MySQL</span>
+          </div>
+          <div class="placeholder-note"><a href="https://boatreservation.in/" target="_blank"
+              rel="noopener noreferrer">LINK :
+              Boat Reservation System</a></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-index">// 03 — SOLO PROJECT</div>
+          <div class="proj-name">Steganography Tool</div>
+          <p class="proj-desc">Secure information-hiding application for concealing data inside digital media, built for
+            data security use cases.</p>
+          <div class="proj-stack">
+            <span class="chip">.NET</span><span class="chip">C#</span><span class="chip">SQL Server</span>
+          </div>
+          <div class="placeholder-note"><a href="" target="_blank" rel="noopener noreferrer">LINK :
+              Steganography Tool</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+      <div class="sec-head">
+        <span class="sec-tag">03 · STACK</span>
+        <h2 class="sec-title">Skills</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="skills-grid">
+        <div>
+          <div class="skill-cat-label">LANGUAGES</div>
+          <div class="skill-items">Python, JavaScript, HTML, CSS, SQL, C, C#</div>
+        </div>
+        <div>
+          <div class="skill-cat-label">FRAMEWORKS &amp; LIBRARIES</div>
+          <div class="skill-items">ReactJS, Django, Bootstrap, .NET Framework</div>
+        </div>
+        <div>
+          <div class="skill-cat-label">DATABASES</div>
+          <div class="skill-items">MySQL, Firestore, SQL Server</div>
+        </div>
+        <div>
+          <div class="skill-cat-label">TOOLS &amp; PLATFORMS</div>
+          <div class="skill-items">VS Code, Jupyter Notebook, WordPress, Microsoft 365, Google Suite, Canva</div>
+        </div>
+        <div>
+          <div class="skill-cat-label">OPERATING SYSTEMS</div>
+          <div class="skill-items">Windows, Linux, Unix, macOS</div>
+        </div>
+        <div>
+          <div class="skill-cat-label">SOFT SKILLS</div>
+          <div class="skill-items">Communication, Time Management, Analytical Thinking, Teamwork &amp; Leadership</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <div class="sec-head">
+        <span class="sec-tag">04 · RECORD</span>
+        <h2 class="sec-title">Education</h2>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-school">Jain University, Bangalore</div>
+        </div>
+        <div class="edu-meta"><span>2023 — 2025</span><span class="grade">CGPA 8.43/10</span></div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-school">Krupanidhi Degree College, Bangalore</div>
+        </div>
+        <div class="edu-meta"><span>2019 — 2022</span><span class="grade">CGPA 7.20/10</span></div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">Higher Secondary School Certificate (XII)</div>
+          <div class="edu-school">Rameshwar College (BSEB), Muzaffarpur</div>
+        </div>
+        <div class="edu-meta"><span>2015 — 2018</span><span class="grade">48%</span></div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-degree">Secondary School Certificate (X)</div>
+          <div class="edu-school">St. Joseph's Sr. Sec. School (CBSE), Muzaffarpur</div>
+        </div>
+        <div class="edu-meta"><span>2006 — 2015</span><span class="grade">CGPA 7/10</span></div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section id="certs">
+      <div class="sec-head">
+        <span class="sec-tag">05 · VERIFIED</span>
+        <h2 class="sec-title">Certifications</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="cert-list">
+        <div class="cert-item">ChatGPT for Beginners (Great Learning)</div>
+        <div class="cert-item">TCS iON Career Edge — Young Professional (TCS)</div>
+        <div class="cert-item">Problem-Solving Techniques (LinkedIn)</div>
+        <div class="cert-item">Programming Foundations: Fundamentals &amp; Beyond (LinkedIn)</div>
+        <div class="cert-item">Secure Coding in C (LinkedIn)</div>
+        <div class="cert-item">Introduction to SQL (SkillUP)</div>
+        <div class="cert-item">Python (Programming Hub)</div>
+        <div class="cert-item">Introduction to Data Science (CISCO)</div>
+        <div class="cert-item">Multiple certifications in C Programming, HTML, IT Basics, and Microsoft 365</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer id="contact">
+    <div class="footer-title">Let's build something.</div>
+    <p class="footer-sub">Open to remote software development, web development, cybersecurity, and data analysis roles —
+      and freelance client work.</p>
+    <div class="footer-links">
+      <a href="mailto:mritunjayrajsahani@gmail.com">Email me</a>
+      <a href="https://linkedin.com/in/mraj2108" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Mraj2108" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-tag">© 2026 Mritunjay Raj — Bangalore, India</div>
+  </footer>
+
+</body>
+
+</html>
